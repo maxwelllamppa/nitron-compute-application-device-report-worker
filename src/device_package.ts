@@ -27,7 +27,7 @@ export class DevicePackage {
   async buildState(tenantKey: string, config: WorkerConfig, traceId: string): Promise<State | undefined>  {
     this.logger.info('Loading device app state', { traceId })
 
-    const { deviceGroupId } = config
+    const { deviceFamilyId: deviceFamilyId } = config
 
     const state = new State()
     const deviceClient = this.clients.build(tenantKey, 'device-registry', DeviceClient)
@@ -37,7 +37,7 @@ export class DevicePackage {
     this.logger.info('Loading all devices', { traceId })
 
     // DEVICES
-    const devices = await deviceClient.loadAll(this.deviceBatchSize, deviceGroupId, traceId)
+    const devices = await deviceClient.loadAll(this.deviceBatchSize, deviceFamilyId, traceId)
     if (!devices) {
       this.logger.error('Error fetching fetch devices')
       return

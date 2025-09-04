@@ -36,10 +36,10 @@ export class RunReport implements Endpoint.Handler {
     return [
       Resource.Gather.Input.body(),
       async (ctx, next) => {
-        const { deviceGroupId } = ctx.request.body as { deviceGroupId: string }
+        const { deviceFamilyId: deviceFamilyId } = ctx.request.body as { deviceFamilyId: string }
 
-        if (!deviceGroupId) {
-          return Middleware.fail(ctx, 400, 'deviceGroupId', 'deviceGroupId not provided')
+        if (!deviceFamilyId) {
+          return Middleware.fail(ctx, 400, 'deviceFamilyId', 'deviceFamilyId not provided')
         }
 
         ctx.status = 200
@@ -50,7 +50,7 @@ export class RunReport implements Endpoint.Handler {
           setImmediate(async () => {
             const tenantKey = ctx.state.tenantKey
             const config = this.tenants[tenantKey].config
-            config.deviceGroupId = deviceGroupId
+            config.deviceFamilyId = deviceFamilyId
             await this.reportService.processTenant(ctx.state.tenantKey, config, ctx.state.traceId)
           })
         }

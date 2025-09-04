@@ -63,7 +63,7 @@ export class ReportService {
       return
     }
 
-    const reportRows = [ [ 'Serial Number', 'Country', 'Model', 'Hardware Version', 'Package Software', 'Package Status', 'Package Date' ] ]
+    const reportRows = [ [ 'Serial Number', 'Console Serial', 'Package Name', 'Package Status', 'Group Name\'s', 'Last Updated' ] ]
     for (const device of state.devices) {
       logger.info(device.businessId)
       if (!device.metadata) {
@@ -73,21 +73,19 @@ export class ReportService {
       const {
         businessId,
         metadata: {
-          country,
-          model,
-          hardwareVersionNumber
+          consoleSerial,
+          groupIds
         }
       } = device
 
       for (const assignment of device.assignments) {
         reportRows.push([
           businessId,
-          (country as string) || NA_STRING,
-          (model as string) || NA_STRING,
-          (hardwareVersionNumber as string) || NA_STRING,
+          (consoleSerial as string) || NA_STRING,
           (assignment.package?.name as string) || NA_STRING,
           (assignment.status as string) || NA_STRING,
-          (assignment.updatedAt as Date).toString()
+          (groupIds as string) || NA_STRING,
+          (device.updatedAt as Date).toString()
         ])
       }
     }
@@ -103,10 +101,14 @@ export class ReportService {
     const s3 = new S3Client({ region: this.regionName }) // credentials are read from env
 
     const command = new PutObjectCommand({
-      bucket: params.bucket,
-      key: params.key,
-      body: params.content,
-      contentType: params.contentType
+      // eslint-disable-next-line @typescript-eslint/naming-convention
+      Bucket: params.bucket,
+      // eslint-disable-next-line @typescript-eslint/naming-convention
+      Key: params.key,
+      // eslint-disable-next-line @typescript-eslint/naming-convention
+      Body: params.content,
+      // eslint-disable-next-line @typescript-eslint/naming-convention
+      ContentType: params.contentType
       // ServerSideEncryption: 'aws:kms',
       // SSEKMSKeyId: this.KMS_KEY_ARN
     })

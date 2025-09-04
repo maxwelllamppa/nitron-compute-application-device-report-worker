@@ -1,9 +1,8 @@
 export interface ReportRow {
   serialNumber:string
-  country:string
-  model:string
-  hardwareVersionNumber:string
-  packageSoftwareVersion:string
+  consoleSerial:string
+  packageName:string
   packageStatus:string
-  packageDate:Date
+  groupName:string
+  lastUpdated:Date
 }
